@@ -6,13 +6,11 @@
 {% for r in reports %}
 <div class="card">
     <p><strong>Resume Preview:</strong></p>
-    <!-- Fixed index to start at 0 -->
     <p>{{ r.resume[0:150] }}...</p>
     <hr>
     
     <h3>Skills</h3>
     <ul>
-        <!-- Changed result.get to r.result.get -->
         {% for s in r.result.get("skills",[]) %}
         <li>{{ s }}</li>
         {% endfor %}
