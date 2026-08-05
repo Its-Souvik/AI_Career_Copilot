@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card">
+        <!-- Added the rocket emoji -->
+        <h2>Create Account 🚀</h2>
+        <p class="sub-text">
+            Start your AI career journey
+        </p>
+
+        <form method="POST">
+            <input type="email" name="email" placeholder="Enter your email" required>
+            <!-- Updated placeholder text -->
+            <input type="password" name="password" placeholder="Create a password" required>
+            <!-- Added Confirm Password field -->
+            <input type="password" name="confirm_password" placeholder="Confirm password" required>
+            
+            <p class="sub-text">Use at least 6 characters</p>
+            <button type="submit">Sign Up</button>
+            
+            <p class="switch-auth">
+                Already have an account? <a href="/login">Login</a>
+            </p>
+        </form>
+    </div>
+</div>
+{% endblock %}
