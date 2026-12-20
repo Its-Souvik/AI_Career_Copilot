@@ -10,6 +10,8 @@ load_dotenv()
 # Initialize the Gemini client (it automatically detects GEMINI_API_KEY)
 client = genai.Client(
     http_options=types.HttpOptions(
+        api_version="v1beta",
+        timeout=60000,
         retry_options=types.HttpRetryOptions(
             attempts=3,
             initial_delay=2,
@@ -45,7 +47,7 @@ def analyze_resume(resume_text, user_goal):
     
     try:
         response = client.models.generate_content(
-            model='gemini-flash-latest',
+            model='gemini-3.5-flash-lite',
             contents=prompt,
             config=types.GenerateContentConfig(
                 response_mime_type="application/json",
